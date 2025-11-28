@@ -1,0 +1,61 @@
+<div class="flex flex-col h-full bg-green-600 text-white">
+  <!-- Logo -->
+  <div class="flex items-center justify-center h-16 bg-green-700">
+    <h1 class="text-xl font-bold">HIS Sistema</h1>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="flex-1 px-4 py-6 space-y-2">
+    <div *ngFor="let item of menuItems">
+      
+      <!-- Items SIN hijos (Dashboard, Pacientes, etc.) -->
+      <a *ngIf="!item.children"
+         [routerLink]="item.route" 
+         routerLinkActive="bg-green-700"
+         [routerLinkActiveOptions]="{ exact: true }"
+         class="flex items-center px-4 py-3 text-sm font-medium rounded-lg hover:bg-green-700 transition-colors duration-200">
+         <span class="mr-3">
+           {{ getIcon(item.icon) }}
+         </span>
+        {{ item.label }}
+      </a>
+
+      <!-- Items CON hijos (Solo Citas) -->
+      <div *ngIf="item.children" class="relative">
+        <!-- Botón principal para toggle -->
+        <button 
+          (click)="toggleSubmenu(item)"
+          class="flex items-center justify-between w-full px-4 py-3 text-sm font-medium rounded-lg hover:bg-green-700 transition-colors duration-200">
+          <div class="flex items-center">
+            <span class="mr-3">{{ getIcon(item.icon) }}</span>
+            {{ item.label }}
+          </div>
+        </button>
+
+        <!-- Submenú desplegable -->
+        <div *ngIf="isSubmenuOpen(item)" class="ml-6 mt-1 space-y-1">
+          <a *ngFor="let child of item.children"
+             [routerLink]="child.route"
+             routerLinkActive="bg-green-500"
+             [routerLinkActiveOptions]="{ exact: true }"
+             class="flex items-center px-4 py-2 text-sm rounded-lg hover:bg-green-700 transition-colors duration-200 block">
+            {{ child.label }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- User Info -->
+  <div class="p-4 border-t border-green-500">
+    <div class="flex items-center">
+      <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
+        <span class="text-sm font-medium">{{ getUserName().charAt(0) }}</span>
+      </div>
+      <div class="ml-3">
+        <p class="text-sm font-medium">{{ getUserName() }}</p>
+        <p class="text-xs text-green-200">{{ getUserRole() }}</p>
+      </div>
+    </div>
+  </div>
+</div>

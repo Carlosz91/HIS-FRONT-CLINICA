@@ -1,0 +1,43 @@
+<div>
+  <h1>Nueva Cita</h1>
+  
+  <form (ngSubmit)="crearCita()">
+    <div>
+      <label>Paciente ID:</label>
+      <input type="number" [(ngModel)]="cita.pacienteId" name="pacienteId" required>
+    </div>
+    
+    <div>
+      <label>Médico ID:</label>
+      <input type="number" [(ngModel)]="cita.medicoId" name="medicoId" required>
+    </div>
+    
+    <div>
+      <label>Centro ID:</label>
+      <input type="number" [(ngModel)]="cita.centroId" name="centroId" required>
+    </div>
+    
+    <div>
+      <label>Fecha:</label>
+      <input type="date" [(ngModel)]="cita.fecha" name="fecha" required>
+    </div>
+    
+    <div>
+      <label>Hora Inicio:</label>
+      <input type="time" [(ngModel)]="cita.horaInicio" name="horaInicio" required>
+    </div>
+    
+    <div>
+      <label>Motivo:</label>
+      <textarea [(ngModel)]="cita.motivoConsulta" name="motivoConsulta" required></textarea>
+    </div>
+    
+    <button type="submit" [disabled]="loading">
+      <span *ngIf="loading">Creando...</span>
+      <span *ngIf="!loading">Crear Cita</span>
+    </button>
+    
+    <div *ngIf="success">Cita creada exitosamente</div>
+    <div *ngIf="error">{{ error }}</div>
+  </form>
+</div>

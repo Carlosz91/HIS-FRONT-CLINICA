@@ -1,0 +1,102 @@
+<div class="space-y-6">
+  <!-- Header -->
+  <div class="flex justify-between items-center">
+    <div>
+      <h1 class="text-3xl font-bold text-gray-900">Dashboard</h1>
+      <p class="text-gray-600 mt-1">Resumen general del sistema médico</p>
+    </div>
+
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div *ngFor="let stat of stats" class="card">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-gray-600">{{ stat.title }}</p>
+          <p class="text-2xl font-bold text-gray-900 mt-1">{{ stat.value }}</p>
+        </div>
+        <div class="text-3xl">{{ stat.icon }}</div>
+      </div>
+      <div class="mt-4">
+        <span 
+          class="text-sm font-medium"
+          [ngClass]="{
+            'text-green-600': stat.changeType === 'increase',
+            'text-red-600': stat.changeType === 'decrease'
+          }">
+          {{ stat.change }}
+        </span>
+        <span class="text-gray-500 text-sm ml-1">vs mes anterior</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading state -->
+  <div *ngIf="loading" class="text-center py-8">
+    <p class="text-gray-600">Cargando datos...</p>
+  </div>
+
+  <!-- Main Content Grid -->
+  <div *ngIf="!loading" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    
+    <!-- Citas de Hoy -->
+    <div class="lg:col-span-2 card">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-lg font-semibold text-gray-900">Citas Recientes</h3>
+        <a routerLink="/citas/lista" class="text-primary-600 hover:text-primary-700 text-sm font-medium">
+          Ver todas
+        </a>
+      </div>
+      
+      <div *ngIf="recentAppointments.length > 0; else noCitas" class="space-y-4">
+        <div *ngFor="let cita of recentAppointments" 
+             class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+          <div class="flex items-center space-x-4">
+            <div class="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
+              <span class="text-primary-600 font-medium">{{ cita.paciente.charAt(0) }}</span>
+            </div>
+            <div>
+              <p class="font-medium text-gray-900">{{ cita.paciente }}</p>
+              <p class="text-sm text-gray-500">{{ cita.medico }}</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="font-medium text-gray-900">{{ cita.hora }}</p>
+            <span [class]="getStatusClass(cita.estado)">
+              {{ cita.estado.replace('_', ' ') }}
+            </span>
+          </div>
+        </div>
+      </div>
+      
+      <ng-template #noCitas>
+        <div class="text-center py-8">
+          <p class="text-gray-500">No hay citas programadas</p>
+          <a routerLink="/citas/crear" class="text-primary-600 hover:text-primary-700 text-sm font-medium">
+            Crear primera cita
+          </a>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card">
+      <h3 class="text-lg font-semibold text-gray-900 mb-6">Acciones Rápidas</h3>
+      <div class="space-y-3">
+        <a routerLink="/citas/crear" class="w-full flex items-center p-3 text-left bg-primary-50 hover:bg-primary-100 rounded-lg transition-colors">
+          <span class="text-primary-600 mr-3">📅</span>
+          <span class="text-primary-700 font-medium">Nueva Cita</span>
+        </a>
+        <button class="w-full flex items-center p-3 text-left bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors">
+          <span class="text-gray-600 mr-3">👤</span>
+          <span class="text-gray-700 font-medium">Nuevo Paciente</span>
+        </button>
+        <a routerLink="/citas/lista" class="w-full flex items-center p-3 text-left bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors">
+          <span class="text-gray-600 mr-3">📋</span>
+          <span class="text-gray-700 font-medium">Ver Citas</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,152 @@
+<div class="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 flex items-center justify-center">
+  <div class="max-w-md w-full space-y-8 p-8 bg-white rounded-2xl shadow-xl border border-green-100">
+    <div class="text-center">
+      <div class="w-16 h-16 bg-gradient-to-r from-green-600 to-emerald-600 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
+        </svg>
+      </div>
+      <h2 class="text-4xl font-bold text-gray-900 mb-2">
+        Sistema Médico
+      </h2>
+      <p class="text-gray-600 font-medium">
+        Ingrese sus credenciales
+      </p>
+    </div>
+
+    <!-- NUEVO: Toggle de autenticación -->
+    <div class="bg-blue-50 p-3 rounded-xl border border-blue-200">
+      <label class="flex items-center space-x-3 cursor-pointer">
+        <input 
+          type="checkbox" 
+          [(ngModel)]="useJwtAuth"
+          (change)="toggleAuthSystem()"
+          class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+        <span class="text-sm font-medium text-blue-700">
+          {{ useJwtAuth ? 'Autenticación JWT (Segura)' : 'Modo Demo (Cualquier dato)' }}
+        </span>
+      </label>
+    </div>
+    
+    <!-- MODIFICADO: Cambiar ngSubmit para usar el nuevo método -->
+    <form class="mt-8 space-y-6" (ngSubmit)="submitLogin()" #loginForm="ngForm">
+      
+      <!-- MODIFICADO: Mostrar campos de email/password solo en modo demo -->
+      <div *ngIf="!useJwtAuth">
+        <!-- Email/Usuario -->
+        <div class="space-y-2">
+          <label for="email" class="block text-sm font-semibold text-gray-700">
+            Usuario
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="text"
+            required
+            [(ngModel)]="email"
+            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-gray-50 hover:bg-white focus:bg-white shadow-sm"
+            placeholder="admin / doctor / patient"
+          />
+        </div>
+
+        <!-- Password -->
+        <div class="space-y-2">
+          <label for="password" class="block text-sm font-semibold text-gray-700">
+            Contraseña
+          </label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            required
+            [(ngModel)]="password"
+            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-gray-50 hover:bg-white focus:bg-white shadow-sm"
+            placeholder="123"
+          />
+        </div>
+      </div>
+
+      <!-- NUEVO: Mensaje para modo JWT -->
+      <div *ngIf="useJwtAuth" class="space-y-4">
+        <div class="bg-green-50 p-4 rounded-xl border border-green-200">
+          <p class="text-sm text-green-700 text-center font-medium">
+            Selecciona un rol y se autenticará automáticamente con credenciales seguras
+          </p>
+        </div>
+      </div>
+
+      <!-- Selector de Rol (sin cambios) -->
+      <div class="space-y-2">
+        <label for="role" class="block text-sm font-semibold text-gray-700">
+          Rol
+        </label>
+        <select
+          id="role"
+          name="role"
+          required
+          [(ngModel)]="role"
+          class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-gray-50 hover:bg-white focus:bg-white shadow-sm appearance-none cursor-pointer"
+        >
+          <option *ngFor="let roleOption of roles" [value]="roleOption.value">
+            {{ roleOption.icon }} {{ roleOption.label }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Vista previa del rol seleccionado (sin cambios) -->
+      <div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-4 border border-green-100 shadow-sm">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-gradient-to-r from-green-500 to-emerald-500 rounded-lg flex items-center justify-center shadow-sm">
+            <span class="text-white text-lg">{{ getSelectedRoleIcon() }}</span>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-gray-900">
+              Acceso como: {{ getSelectedRoleLabel() }}
+            </p>
+            <p class="text-xs text-gray-600">
+              <span *ngIf="role === 'admin'">Gestión completa del sistema</span>
+              <span *ngIf="role === 'doctor'">Solo mis citas del día</span>
+              <span *ngIf="role === 'patient'">Ver mis citas médicas</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- NUEVO: Mensaje de error -->
+      <div *ngIf="errorMessage" class="p-4 bg-red-50 border border-red-200 rounded-xl">
+        <p class="text-sm text-red-600 text-center font-medium">{{ errorMessage }}</p>
+      </div>
+
+      <!-- MODIFICADO: Botón de Login con texto dinámico -->
+      <button
+        type="submit"
+        [disabled]="loading || (!useJwtAuth && !loginForm.valid)"
+        class="w-full flex justify-center items-center py-3 px-6 border border-transparent rounded-xl shadow-lg text-base font-semibold text-white bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:opacity-50 disabled:cursor-not-allowed transform hover:-translate-y-0.5 transition-all duration-200"
+      >
+        <div *ngIf="loading" class="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent mr-2"></div>
+        <span *ngIf="loading">Ingresando...</span>
+        <span *ngIf="!loading && !useJwtAuth">Ingresar</span>
+        <span *ngIf="!loading && useJwtAuth">Autenticar con JWT</span>
+      </button>
+    </form>
+    
+    <!-- MODIFICADO: Información dinámica según el modo -->
+    <div class="mt-6 p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200">
+      <p class="text-sm font-semibold text-green-900 text-center mb-2">
+        <span class="inline-block w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+        {{ useJwtAuth ? 'JWT: Autenticación automática por rol' : 'Demo: Use cualquier usuario/contraseña' }}
+      </p>
+      <div class="space-y-1 text-xs">
+        <p class="flex items-center justify-center text-green-800">
+          <strong>👨‍💼 Admin:</strong>&nbsp;{{ useJwtAuth ? 'admin@hospital.com' : 'Gestión completa' }}
+        </p>
+        <p class="flex items-center justify-center text-green-800">
+          <strong>👩‍⚕️ Médico:</strong>&nbsp;{{ useJwtAuth ? 'medico@hospital.com' : 'Sus citas del día' }}
+        </p>
+        <p class="flex items-center justify-center text-green-800">
+          <strong>🏥 Paciente:</strong>&nbsp;{{ useJwtAuth ? 'paciente@hospital.com' : 'Ver sus citas' }}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
